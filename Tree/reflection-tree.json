@@ -1,0 +1,404 @@
+{
+  "nodes": [
+    { "id": "START", "type": "start", "text": "Good evening. Let’s take a few minutes to reflect on your day." },
+
+    {
+      "id": "A1_OPEN",
+      "parentId": "START",
+      "type": "question",
+      "text": "When you look at the major outcomes of today, what do you see?",
+      "options": [
+        "Results of my actions",
+        "Results of external pressure",
+        "A mix of both",
+        "Mostly unpredictable outcomes"
+      ]
+    },
+
+    {
+      "id": "A1_D1",
+      "parentId": "A1_OPEN",
+      "type": "decision",
+      "rules": [
+        { "if": ["Results of my actions"], "goTo": "A1_Q1_INT" },
+        { "if": ["Results of external pressure"], "goTo": "A1_Q1_EXT" },
+        { "if": ["A mix of both"], "goTo": "A1_Q1_MIX" },
+        { "if": ["Mostly unpredictable outcomes"], "goTo": "A1_Q1_EXT" }
+      ]
+    },
+
+    {
+      "id": "A1_Q1_INT",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "When things went well, what made the difference?",
+      "options": [
+        "My preparation",
+        "My adaptability",
+        "My decisions in the moment",
+        "Consistency in execution"
+      ],
+      "signal": "axis1:victor"
+    },
+
+    {
+      "id": "A1_Q1_EXT",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "When things didn’t go your way, what stood out most?",
+      "options": [
+        "Other people’s actions",
+        "Lack of clarity",
+        "External pressure",
+        "Timing or luck"
+      ],
+      "signal": "axis1:victim"
+    },
+
+    {
+      "id": "A1_Q1_MIX",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "In that mix, where did most of your energy go?",
+      "options": [
+        "Trying to take control",
+        "Adapting to changes",
+        "Reacting to problems",
+        "Managing uncertainty"
+      ]
+    },
+
+    {
+      "id": "A1_D2",
+      "parentId": "A1_Q1_MIX",
+      "type": "decision",
+      "rules": [
+        { "if": ["Trying to take control", "Adapting to changes"], "goTo": "A1_Q2_INT" },
+        { "if": ["Reacting to problems", "Managing uncertainty"], "goTo": "A1_Q2_EXT" }
+      ]
+    },
+
+    {
+      "id": "A1_Q2_INT",
+      "parentId": "A1_Q1_INT",
+      "type": "question",
+      "text": "When something unexpected happened, how did you respond?",
+      "options": [
+        "Took control quickly",
+        "Adjusted strategy",
+        "Stayed consistent",
+        "Sought input and acted"
+      ],
+      "signal": "axis1:victor"
+    },
+
+    {
+      "id": "A1_Q2_EXT",
+      "parentId": "A1_Q1_EXT",
+      "type": "question",
+      "text": "When things got difficult, what did you do next?",
+      "options": [
+        "Waited for direction",
+        "Felt stuck",
+        "Focused on getting through it",
+        "Hoped things would improve"
+      ],
+      "signal": "axis1:victim"
+    },
+
+    {
+      "id": "A1_Q3_INT",
+      "parentId": "A1_Q2_INT",
+      "type": "question",
+      "text": "Looking back, how much influence did you have?",
+      "options": [
+        "A lot",
+        "A fair amount",
+        "Some",
+        "More than I initially thought"
+      ],
+      "signal": "axis1:victor"
+    },
+
+    {
+      "id": "A1_Q3_EXT",
+      "parentId": "A1_Q2_EXT",
+      "type": "question",
+      "text": "Looking back, what limited your influence most?",
+      "options": [
+        "External constraints",
+        "Other people",
+        "Uncertainty",
+        "My own hesitation"
+      ],
+      "signal": "axis1:victim"
+    },
+
+    {
+      "id": "A1_R_INT",
+      "parentId": "A1_Q3_INT",
+      "type": "reflection",
+      "text": "You noticed your role in shaping outcomes. That awareness gives you leverage for tomorrow.",
+      "target": "BRIDGE_1_2"
+    },
+
+    {
+      "id": "A1_R_EXT",
+      "parentId": "A1_Q3_EXT",
+      "type": "reflection",
+      "text": "Today felt shaped by external forces. Even within that, small choices still influence direction over time.",
+      "target": "BRIDGE_1_2"
+    },
+
+    {
+      "id": "BRIDGE_1_2",
+      "type": "bridge",
+      "text": "Now shifting from how things happened to what was contributed.",
+      "target": "A2_OPEN"
+    },
+
+    {
+      "id": "A2_OPEN",
+      "type": "question",
+      "text": "Think of your most meaningful effort today. What was its intent?",
+      "options": [
+        "To complete tasks",
+        "To support others",
+        "To move the team forward",
+        "To meet expectations"
+      ]
+    },
+
+    {
+      "id": "A2_D1",
+      "parentId": "A2_OPEN",
+      "type": "decision",
+      "rules": [
+        { "if": ["To support others", "To move the team forward"], "goTo": "A2_Q1_CONTRIB" },
+        { "if": ["To complete tasks", "To meet expectations"], "goTo": "A2_Q1_ENTITLE" }
+      ]
+    },
+
+    {
+      "id": "A2_Q1_CONTRIB",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "How was that effort approached?",
+      "options": [
+        "Went beyond what was required",
+        "Adapted to others’ needs",
+        "Collaborated actively",
+        "Ensured usefulness"
+      ],
+      "signal": "axis2:contribution"
+    },
+
+    {
+      "id": "A2_Q1_ENTITLE",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "What mattered most while doing it?",
+      "options": [
+        "Finishing quickly",
+        "Meeting expectations",
+        "Getting recognition",
+        "Reducing workload"
+      ],
+      "signal": "axis2:entitlement"
+    },
+
+    {
+      "id": "A2_Q2",
+      "parentId": "A2_Q1_CONTRIB",
+      "type": "question",
+      "text": "Did anything go beyond your defined role?",
+      "options": [
+        "Yes, proactively",
+        "Yes, when needed",
+        "Not really",
+        "No, stayed within scope"
+      ],
+      "signal": "axis2:contribution"
+    },
+
+    {
+      "id": "A2_Q2B",
+      "parentId": "A2_Q1_ENTITLE",
+      "type": "question",
+      "text": "If recognition didn’t come, how did it feel?",
+      "options": [
+        "Frustrating",
+        "Demotivating",
+        "Expected",
+        "Noticeable but manageable"
+      ],
+      "signal": "axis2:entitlement"
+    },
+
+    {
+      "id": "A2_R_CONTRIB",
+      "parentId": "A2_Q2",
+      "type": "reflection",
+      "text": "There was a clear focus on contribution. Over time, that creates meaningful impact.",
+      "target": "BRIDGE_2_3"
+    },
+
+    {
+      "id": "A2_R_ENTITLE",
+      "parentId": "A2_Q2B",
+      "type": "reflection",
+      "text": "Attention was drawn toward outcomes for the self. Shifting toward contribution can change how work is experienced.",
+      "target": "BRIDGE_2_3"
+    },
+
+    {
+      "id": "BRIDGE_2_3",
+      "type": "bridge",
+      "text": "Now expanding the perspective beyond the self.",
+      "target": "A3_OPEN"
+    },
+
+    {
+      "id": "A3_OPEN",
+      "type": "question",
+      "text": "When reflecting on today, what frame comes most naturally?",
+      "options": [
+        "Personal tasks and progress",
+        "Team effort",
+        "A colleague’s experience",
+        "End impact or users"
+      ]
+    },
+
+    {
+      "id": "A3_D1",
+      "parentId": "A3_OPEN",
+      "type": "decision",
+      "rules": [
+        { "if": ["Personal tasks and progress"], "goTo": "A3_Q_SELF" },
+        { "if": ["Team effort", "A colleague’s experience"], "goTo": "A3_Q_TEAM" },
+        { "if": ["End impact or users"], "goTo": "A3_Q_WIDE" }
+      ]
+    },
+
+    {
+      "id": "A3_Q_SELF",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "What stayed top of mind?",
+      "options": [
+        "Goals",
+        "Workload",
+        "Performance",
+        "Challenges"
+      ],
+      "signal": "axis3:self"
+    },
+
+    {
+      "id": "A3_Q_TEAM",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "What stood out about others?",
+      "options": [
+        "Collaboration",
+        "Support needed",
+        "Shared pressure",
+        "Team progress"
+      ],
+      "signal": "axis3:team"
+    },
+
+    {
+      "id": "A3_Q_WIDE",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "What mattered most at a broader level?",
+      "options": [
+        "User impact",
+        "Outcome quality",
+        "Long-term value",
+        "System improvement"
+      ],
+      "signal": "axis3:wide"
+    },
+
+    {
+      "id": "A3_Q2_SELF",
+      "parentId": "A3_Q_SELF",
+      "type": "question",
+      "text": "Looking back, attention was mostly on:",
+      "options": [
+        "Experience",
+        "Results",
+        "Stress",
+        "Progress"
+      ],
+      "signal": "axis3:self"
+    },
+
+    {
+      "id": "A3_Q2_TEAM",
+      "parentId": "A3_Q_TEAM",
+      "type": "question",
+      "text": "Looking back, what felt meaningful?",
+      "options": [
+        "Helping others",
+        "Team success",
+        "Shared effort",
+        "Supporting someone"
+      ],
+      "signal": "axis3:team"
+    },
+
+    {
+      "id": "A3_Q2_WIDE",
+      "parentId": "A3_Q_WIDE",
+      "type": "question",
+      "text": "Thinking bigger, what stands out?",
+      "options": [
+        "User impact",
+        "System value",
+        "Long-term effect",
+        "Meaningful outcome"
+      ],
+      "signal": "axis3:wide"
+    },
+
+    {
+      "id": "A3_R_SELF",
+      "parentId": "A3_Q2_SELF",
+      "type": "reflection",
+      "text": "The day was experienced mostly from a personal lens. Expanding that perspective can shift how the day is felt.",
+      "target": "SUMMARY"
+    },
+
+    {
+      "id": "A3_R_TEAM",
+      "parentId": "A3_Q2_TEAM",
+      "type": "reflection",
+      "text": "There was awareness of shared experience. That perspective strengthens connection and collaboration.",
+      "target": "SUMMARY"
+    },
+
+    {
+      "id": "A3_R_WIDE",
+      "parentId": "A3_Q2_WIDE",
+      "type": "reflection",
+      "text": "Work was connected to a broader impact. That is where meaning tends to deepen.",
+      "target": "SUMMARY"
+    },
+
+    {
+      "id": "SUMMARY",
+      "type": "summary",
+      "text": "The day was described as '{A1_OPEN.answer}'. You leaned {axis1.dominant} in agency, {axis2.dominant} in contribution, and {axis3.dominant} in perspective."
+    },
+
+    {
+      "id": "END",
+      "type": "end",
+      "text": "Reflection complete. See you tomorrow."
+    }
+  ]
+}
